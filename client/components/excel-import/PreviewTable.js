@@ -7,14 +7,17 @@ import TableBody from '@material-ui/core/TableBody';
 import TableRow from '@material-ui/core/TableRow';
 import TableCell from '@material-ui/core/TableCell';
 
+const getColumnKey = (col) => (col && typeof col === 'object' ? col.field : col);
+const getColumnTitle = (col) => (col && typeof col === 'object' ? col.title || col.field : col);
+
 const OutTable = ({ data, cols }) => {
   return (
     <TableContainer component={Paper} style={{ marginTop: '2rem', minHeight: '500px' }}>
       <Table stickyHeader={true}>
         <TableHead>
           <TableRow>
-            {cols.map((c) => (
-              <th key={c}>{c}</th>
+            {cols.map((c, j) => (
+              <th key={getColumnKey(c) || j}>{getColumnTitle(c)}</th>
             ))}
           </TableRow>
         </TableHead>
@@ -22,7 +25,7 @@ const OutTable = ({ data, cols }) => {
           {data.map((r, i) => (
             <TableRow key={i}>
               {cols.map((c, j) => (
-                <TableCell key={c}>{r[j]}</TableCell>
+                <TableCell key={getColumnKey(c) || j}>{r[j]}</TableCell>
               ))}
             </TableRow>
           ))}
