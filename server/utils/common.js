@@ -9,7 +9,10 @@ export function getListFromTable(table, user_id, idField = 'id', filter = {}) {
 export function getDataToSave(data, columns) {
     return data.map((item) => {
         const value = {};
-        columns.forEach((c, i) => c && (value[c] = item[i]));
+        columns.forEach((c, i) => {
+            const key = c && typeof c === 'object' ? c.field : c;
+            if (key) value[key] = item[i];
+        });
         return value;
     });
 }
